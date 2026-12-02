@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Carriage · The mechanical keyboard for iPhone</title>
-<meta name="description" content="Carriage brings the sound, travel and glow of a mechanical keyboard to iPhone, iPad and iPhone Duo. Hear every switch, feel every press and build the board by hand. $4.99, once.">
+<meta name="description" content="Carriage is a mechanical keyboard for iPhone, iPad and iPhone Duo: the sound of a real switch and a tap you can feel on every key, in the apps you type in. Build the board by hand. $4.99, once.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Carriage · The mechanical keyboard for iPhone">
-<meta property="og:description" content="Hear every switch, feel every press and build the board by hand. For iPhone, iPad and iPhone Duo.">
+<meta property="og:description" content="The sound of a real switch and a tap you can feel on every key. For iPhone, iPad and iPhone Duo.">
 <meta property="og:image" content="https://carriagekeyboard.com/media/card.jpg">
 <meta property="og:url" content="https://carriagekeyboard.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +19,15 @@
 <link rel="preload" href="media/bricolage.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="vendor/lenis/lenis.css">
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/feel.css">
+<script>
+// The iPhone Duo section takes its scroll length (3.8 screens) from the first paint, so the page
+// never grows under the reader when the 3D Duo arrives; site.js gives it back if WebGL fails.
+(function (root) {
+  root.classList.add('js');
+  if (window.WebGLRenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('duo-tall');
+})(document.documentElement);
+</script>
 <script type="importmap">
 { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
 </script>
@@ -31,13 +40,17 @@
   <a class="nav__mark" href="./" aria-label="Carriage, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Carriage</a>
   <nav class="nav__links" aria-label="Sections">
     <a href="#build">Build</a>
-    <a href="#haptics">Haptics</a>
+    <a href="#haptics">Sound and touch</a>
     <a href="#finishes">Finishes</a>
     <a href="#duo">iPhone Duo</a>
     <a href="#engine">Engineering</a>
     <a href="support.html">Support</a>
   </nav>
-  <span class="nav__soon">Coming soon to the App Store</span>
+  <button type="button" class="nav__sound" data-sound-toggle aria-pressed="true" aria-label="Key sounds">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav__sound-body" d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="nav__sound-wave" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.6 6.9a7.3 7.3 0 0 1 0 10.2"/><path class="nav__sound-off" d="M15.5 9.5l5 5m0-5l-5 5"/></svg>
+    <span data-sound-label>Sound on</span>
+  </button>
+  <span class="nav__soon"><span class="nav__soon-long">Coming soon to the App Store</span><span class="nav__soon-short">Coming soon</span></span>
   </div>
 </header>
 
@@ -53,7 +66,7 @@
       <section class="step step--hero" id="top" aria-labelledby="hero-title" data-step="hero">
         <div class="wrap step__copy">
           <h1 id="hero-title" class="display" data-split>The mechanical keyboard for iPhone.</h1>
-          <p class="lede">Hear every switch, feel every press and build the board by hand. For iPhone, iPad and iPhone Duo. <strong>$4.99, once.</strong></p>
+          <p class="lede">Every key lands with the sound of a real switch and a tap you can feel. Build the board by hand, then type with it wherever you write. For iPhone, iPad and iPhone Duo. <strong>$4.99, once.</strong></p>
           <div class="actions">
             <a class="btn btn--primary" href="#build">See it built</a>
             <span class="soon"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6c-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.7-1 .9-1.9.9-2-.1 0-1.8-.7-1.8-3zM9.6 3.6c.5-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1.1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-1z"/></svg>Coming soon to the App Store</span>
@@ -66,11 +79,11 @@
         <div class="wrap">
           <h2 id="build-title" class="display display--m">Built by hand, one switch at a time.</h2>
           <ol class="beats" data-beats>
-            <li class="beat" data-beat="0"><h3>The aluminum case</h3><p>Every board starts as an empty shell, set down on the bench.</p></li>
-            <li class="beat" data-beat="1"><h3>The plate</h3><p>It drops into the case with sixty-eight sockets, waiting for their switches.</p></li>
-            <li class="beat" data-beat="2"><h3>Sixty-eight switches</h3><p>Sweep a finger across the plate and each one clicks home, with a sound you hear and a tap you feel.</p></li>
-            <li class="beat" data-beat="3"><h3>Every keycap</h3><p>Sweep again to push a cap onto every stem, row by row.</p></li>
-            <li class="beat" data-beat="4"><h3>The cable</h3><p>Plug it in and the lamps wake from the port outward. Type the first line, and the board is yours.</p></li>
+            <li class="beat" data-beat="0"><h3>The case</h3><p>It starts as an empty aluminum shell on your bench.</p></li>
+            <li class="beat" data-beat="1"><h3>The plate</h3><p>Sixty-eight sockets drop into place, waiting for their switches.</p></li>
+            <li class="beat" data-beat="2"><h3>The switches</h3><p>Sweep a finger across the plate. Each switch seats with a click you hear and a tap you feel.</p></li>
+            <li class="beat" data-beat="3"><h3>The keycaps</h3><p>Sweep again, and a cap presses onto every stem, row by row.</p></li>
+            <li class="beat" data-beat="4"><h3>The cable</h3><p>Plug it in. The lamps wake from the port outward, and the board is yours.</p></li>
           </ol>
         </div>
       </section>
@@ -78,7 +91,7 @@
       <section class="step step--finishes" id="finishes" aria-labelledby="finishes-title" data-step="finishes">
         <div class="wrap step__copy">
           <h2 id="finishes-title" class="display display--m">Nineteen finishes, one board.</h2>
-          <p class="lede">Choose the case, fit a keycap set and give Return a color of its own.</p>
+          <p class="lede">Pick a case, fit a keycap set and give Return a color of its own. The board you build is the one you type on, in every app.</p>
           <div class="swatches" role="group" aria-label="Finishes" data-swatches></div>
           <p class="finish-name" aria-live="polite" data-finish-name>Original</p>
         </div>
@@ -87,7 +100,7 @@
       <section class="step step--lights" id="lights" aria-labelledby="lights-title" data-step="lights">
         <div class="wrap step__copy">
           <h2 id="lights-title" class="display display--m">Lights out.</h2>
-          <p class="lede">Eight finishes carry a lamp under every switch, and the legend is the light: steady, reactive, or rippling out from each key you press.</p>
+          <p class="lede">On a lit board the letter is the light, glowing crisp out of a dark cap. Keep it steady, let it answer each key, or send a ripple out from every press.</p>
           <div class="modes" role="group" aria-label="Backlight" data-modes>
             <button type="button" class="chip" data-mode="static" aria-pressed="false">Static</button>
             <button type="button" class="chip" data-mode="reactive" aria-pressed="false">Reactive</button>
@@ -101,12 +114,12 @@
   <section class="band band--switches" id="switches" aria-labelledby="switches-title">
     <div class="wrap">
       <h2 id="switches-title" class="display display--m">Three ways a key can feel.</h2>
-      <p class="lede">Pick the switch you hear. Carriage plays fifteen recorded switches and answers every key with a press and a release you can feel.</p>
+      <p class="lede">Choose a switch and every key changes with it: how it lands under your thumb, how it springs back and how it sounds.</p>
       <div class="switches">
         <button type="button" class="switch" data-switch="linear" aria-label="Press the linear switch">
           <span class="switch__frame"><img src="media/switch/linear-0.jpg" alt="A linear switch on its diorama, red stem at rest." width="960" height="702" loading="lazy" decoding="async"></span>
           <span class="switch__name">Linear</span>
-          <span class="switch__line">A smooth, straight fall from top to bottom.</span>
+          <span class="switch__line">Smooth all the way down, with a deep, rounded thock.</span>
           <svg class="switch__curve" viewBox="0 0 200 60" aria-hidden="true"><path d="M4 52 C 60 46, 120 34, 196 10"/></svg>
         </button>
         <button type="button" class="switch" data-switch="tactile" aria-label="Press the tactile switch">
@@ -118,7 +131,7 @@
         <button type="button" class="switch" data-switch="clicky" aria-label="Press the clicky switch">
           <span class="switch__frame"><img src="media/switch/clicky-0.jpg" alt="A clicky switch on its diorama, blue stem at rest." width="960" height="702" loading="lazy" decoding="async"></span>
           <span class="switch__name">Clicky</span>
-          <span class="switch__line">A crisp snap on every key, with a click to match.</span>
+          <span class="switch__line">A crisp snap on every press, and a click to match.</span>
           <svg class="switch__curve" viewBox="0 0 200 60" aria-hidden="true"><path d="M4 52 C 40 44, 64 14, 84 16 L 92 40 C 120 34, 160 22, 196 10"/></svg>
         </button>
       </div>
@@ -129,24 +142,58 @@
     <div class="wrap haptics">
       <div class="haptics__copy">
         <h2 id="haptics-title" class="display display--m">Feel every key.</h2>
-        <p class="lede">A real switch is two events: the thud as it bottoms out and the lighter tap as it springs back. Carriage plays both on every key, and each key has its own. Space thuds with a stabilizer's rattle, Return lands in two stages, and a tactile switch bumps before it bottoms out.</p>
-        <p class="haptics__fact"><strong>36</strong> haptic patterns, each tuned by hand.</p>
+        <p class="lede">A real key is two events: the thud as it bottoms out and the lighter tap as it springs back. Carriage plays both, in sound and in touch, and lands them together.</p>
+        <p class="haptics__story">The idea comes from Apple's haptic trailer for the film F1, where the iPhone shook in step with every gear change. Carriage scores a single keystroke the same way. Space rattles on its stabilizer, Return lands in two stages, and a tactile switch bumps before it bottoms out.</p>
+        <p class="haptics__fact"><strong>36</strong> haptic patterns, each written by hand.</p>
       </div>
-      <div class="scope" data-scope>
-        <div class="scope__screen" aria-hidden="true">
-          <svg class="scope__plot" viewBox="0 0 640 260" preserveAspectRatio="none" data-plot></svg>
-          <span class="scope__label scope__label--press">Press</span>
-          <span class="scope__label scope__label--release">Release</span>
-          <span class="scope__name" data-scope-name>Linear key</span>
+      <div class="feel" data-feel role="group" aria-label="Key sound and touch instrument">
+        <div class="feel__case">
+          <div class="feel__header">
+            <strong class="feel__name">Linear key</strong>
+            <button class="feel__sound" type="button" aria-pressed="true">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 7.5H6L10 4v12l-4-3.5H2.5z"/>
+                <path class="feel__waves" d="M13 7a5 5 0 0 1 0 6m2-8.4a8 8 0 0 1 0 10.8"/>
+                <path class="feel__mute" d="m13.5 8 4 4m0-4-4 4"/>
+              </svg>
+              <span>Sound on</span>
+            </button>
+          </div>
+          <div class="feel__screen">
+            <div class="feel__panel" data-side="press">
+              <div class="feel__strip"><strong><i aria-hidden="true">↓</i> Down</strong><span class="feel__held">Press a key</span></div>
+              <div class="feel__lanes">
+                <span class="feel__lane feel__lane--sound">Sound</span>
+                <span class="feel__lane feel__lane--touch">Touch</span>
+                <canvas aria-hidden="true"></canvas>
+                <div class="feel__axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80 ms</span></div>
+              </div>
+            </div>
+            <div class="feel__panel" data-side="release">
+              <div class="feel__strip"><strong><i aria-hidden="true">↑</i> Up</strong></div>
+              <div class="feel__lanes">
+                <span class="feel__lane feel__lane--sound">Sound</span>
+                <span class="feel__lane feel__lane--touch">Touch</span>
+                <canvas aria-hidden="true"></canvas>
+                <div class="feel__axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80 ms</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="feel__bed" role="group" aria-label="Play a key">
+            <div class="feel__row">
+              <button type="button" class="feel__key" data-voice="linear" aria-label="A, Linear key" aria-pressed="true"><span class="feel__legend">A</span><small><i></i>Linear</small></button>
+              <button type="button" class="feel__key" data-voice="tactile" aria-label="S, Tactile key" aria-pressed="false"><span class="feel__legend">S</span><small><i></i>Tactile</small></button>
+              <button type="button" class="feel__key" data-voice="click" aria-label="D, Clicky key" aria-pressed="false"><span class="feel__legend">D</span><small><i></i>Clicky</small></button>
+            </div>
+            <div class="feel__row feel__row--wide">
+              <button type="button" class="feel__key" data-voice="delete">Delete</button>
+              <button type="button" class="feel__key" data-voice="space" aria-label="Space bar">Space</button>
+              <button type="button" class="feel__key" data-voice="return">Return</button>
+            </div>
+          </div>
         </div>
-        <div class="scope__keys" role="group" aria-label="Keys to feel">
-          <button type="button" class="key" data-haptic="linear" aria-pressed="true">A<small>Linear</small></button>
-          <button type="button" class="key" data-haptic="tactile" aria-pressed="false">A<small>Tactile</small></button>
-          <button type="button" class="key" data-haptic="click" aria-pressed="false">A<small>Clicky</small></button>
-          <button type="button" class="key key--wide" data-haptic="space" aria-pressed="false">Space</button>
-          <button type="button" class="key key--accent" data-haptic="return" aria-pressed="false">Return</button>
-          <button type="button" class="key" data-haptic="delete" aria-pressed="false">Delete</button>
-        </div>
+        <p class="feel__note">The sounds on this page are made in your browser from each key&rsquo;s haptic score. In the app, every key plays a recording of a real switch.</p>
+        <span class="feel__live" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
     </div>
   </section>
@@ -154,8 +201,8 @@
   <section class="band band--anywhere" id="anywhere" aria-labelledby="anywhere-title">
     <div class="wrap split">
       <div class="split__copy">
-        <h2 id="anywhere-title" class="display display--m">Type with it in any app.</h2>
-        <p class="lede">Add Carriage once in Settings and it is there wherever you write: every app that accepts a custom keyboard. Taps, glide typing and English correction all run on your phone.</p>
+        <h2 id="anywhere-title" class="display display--m">Type with it anywhere you write.</h2>
+        <p class="lede">Turn Carriage on once in Settings and it's there in Messages, Notes, Mail and every app that accepts a custom keyboard. Taps, glide typing and English correction all run on your iPhone.</p>
       </div>
       <div class="devices">
         <figure class="phone">
@@ -173,7 +220,7 @@
     <div class="wrap split">
       <div class="split__copy">
         <h2 id="glide-title" class="display display--m">Glide through words.</h2>
-        <p class="lede">Slide across the letters and lift. A drop of water follows your finger, and the word lands. Drag the spacebar to move the cursor.</p>
+        <p class="lede">Slide across the letters and lift. A drop of water runs under your finger, and every key it crosses drips a note higher, so a word rises as you draw it. Drag the space bar to move the cursor.</p>
       </div>
       <div class="keys-close">
         <video src="media/app/glide-keys.mp4" poster="media/app/glide-keys.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Glide typing the word water: a drop of water runs across the keys and the word appears in the suggestions."></video>
@@ -189,10 +236,10 @@
       <div class="split__copy">
         <h2 id="duo-title" class="display display--m">Made for iPhone Duo.</h2>
         <ol class="duo3__beats" data-duo-beats>
-          <li class="duo3__beat"><h3>The cover screen</h3><p>Closed, it keeps one board, sized for one hand.</p></li>
-          <li class="duo3__beat"><h3>The split keyboard</h3><p>Half open like a book, the keys split at the fold, so each thumb has a bank of its own.</p></li>
-          <li class="duo3__beat"><h3>The tabletop</h3><p>The note stands on the upper half while the keys lie flat below.</p></li>
-          <li class="duo3__beat"><h3>The open display</h3><p>Flat open, there is room to explore: the switch cutaway beside its recordings.</p></li>
+          <li class="duo3__beat"><h3>Closed</h3><p>The cover screen holds one full board, sized for one hand.</p></li>
+          <li class="duo3__beat"><h3>Half open</h3><p>Held like a book, Carriage's notebook splits the keys at the fold, so each thumb has a bank of its own.</p></li>
+          <li class="duo3__beat"><h3>Tabletop</h3><p>Stand it up: your note on the upper half, the keys flat below.</p></li>
+          <li class="duo3__beat"><h3>Flat open</h3><p>The whole inner screen, with room to take a switch apart beside its sound.</p></li>
         </ol>
       </div>
       <div class="duo-stage duo3__still" data-duo>
@@ -210,14 +257,53 @@
   <section class="band band--engine" id="engine" aria-labelledby="engine-title">
     <div class="wrap">
       <h2 id="engine-title" class="display display--m">Built like a 1990s console game.</h2>
-      <p class="lede">The first PlayStation had 2 MB of memory, so its games baked their light into the models and shared every texture. iOS gives a keyboard almost as little room, so Carriage does the same: everything that never changes is worked out once, on a Mac, and the phone only does what it must.</p>
+      <p class="lede">The first PlayStation had 2 MB of memory, so its games baked their lighting into the scenery and shared textures across a whole level. iOS gives a keyboard almost as little room. Carriage is built the same way: everything that never changes is worked out ahead of time, and your iPhone only does what has to happen as you type.</p>
       <ul class="specs" data-specs>
-        <li class="spec"><span class="viz viz--mem" aria-hidden="true"><i></i></span><p class="spec__fig"><span data-count="77">77</span><small>MB</small></p><p class="spec__text">All the memory iOS gives a keyboard on an iPhone 13 mini. Carriage peaks at 46.</p></li>
-        <li class="spec"><span class="viz viz--bake" aria-hidden="true"><i></i></span><p class="spec__fig"><span data-count="0">0</span></p><p class="spec__text">Lights worked out while you type. Blender bakes the studio once, and the phone looks it up.</p></li>
-        <li class="spec"><span class="viz viz--atlas" aria-hidden="true"><i>Q</i><i>W</i><i>E</i><i>R</i><i>A</i><i>S</i><i>D</i><i>F</i></span><p class="spec__fig"><span data-count="1">1</span></p><p class="spec__text">Texture for every legend on the board, tinted key by key as it is drawn.</p></li>
-        <li class="spec"><span class="viz viz--frames" aria-hidden="true"><i></i><i></i></span><p class="spec__fig"><span data-count="2">2</span></p><p class="spec__text">Frames kept in memory, where the usual is three, with four-times anti-aliasing held in the graphics chip's own tiles.</p></li>
-        <li class="spec"><span class="viz viz--glow" aria-hidden="true"><i>A</i></span><p class="spec__fig"><span data-count="2.6">2.6</span><small>×</small></p><p class="spec__text">Brighter than white: on an OLED iPhone, a struck legend glows past paper white.</p></li>
-        <li class="spec"><svg class="viz viz--idle" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 22 H46 L52 8 L58 26 L63 22 H118"/></svg><p class="spec__fig"><span data-count="0">0</span></p><p class="spec__text">Frames drawn while your hands are still. The board wakes for a key and rests the moment it settles.</p></li>
+        <li class="spec"><span class="viz viz--mem" aria-hidden="true"><i></i></span><p class="spec__fig"><span data-count="77">77</span><small>MB</small></p><p class="spec__text">The most memory iOS allows a keyboard on iPhone 13 mini. Carriage peaks at 46.</p></li>
+        <li class="spec"><span class="viz viz--bake" aria-hidden="true"><i></i></span><p class="spec__fig"><span data-count="0">0</span></p><p class="spec__text">Lighting calculations while you type. The studio light is baked in Blender once, and the phone looks it up.</p></li>
+        <li class="spec"><span class="viz viz--atlas" aria-hidden="true"><i>Q</i><i>W</i><i>E</i><i>R</i><i>A</i><i>S</i><i>D</i><i>F</i></span><p class="spec__fig"><span data-count="1">1</span></p><p class="spec__text">Shared texture for every letter on the board, tinted key by key as it's drawn.</p></li>
+        <li class="spec"><span class="viz viz--frames" aria-hidden="true"><i></i><i></i></span><p class="spec__fig"><span data-count="2">2</span></p><p class="spec__text">Frames held in memory, where three is usual. Edges are smoothed in the graphics chip's own tile memory, at no extra cost.</p></li>
+        <li class="spec"><span class="viz viz--glow" aria-hidden="true"><i>A</i></span><p class="spec__fig"><span data-count="2.6">2.6</span><small>×</small></p><p class="spec__text">Brighter than white. On an OLED iPhone, a lit letter uses the display's headroom to glow past paper white.</p></li>
+        <li class="spec"><svg class="viz viz--idle" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 22 H46 L52 8 L58 26 L63 22 H118"/></svg><p class="spec__fig"><span data-count="0">0</span></p><p class="spec__text">Frames drawn while your hands rest. The board wakes for a key and sleeps the moment it settles.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--limits" id="limits" aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title" class="display display--m">Where iOS draws the line.</h2>
+      <p class="lede">Every keyboard on iPhone lives by rules Apple sets for privacy and battery life. Here is what they mean for Carriage.</p>
+      <ul class="limits">
+        <li class="limit">
+          <svg class="limit__icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14v-3.5a5 5 0 0 1 10 0V14"/><circle cx="16" cy="20.5" r="1.6"/></svg>
+          <h3>Full Access, for sound and touch</h3>
+          <p>Until you allow Full Access, iOS limits a keyboard to the system click. Allow it, and Carriage plays its recorded switches and haptics in other apps. It has no network code, so it still sends nothing anywhere.</p>
+        </li>
+        <li class="limit">
+          <svg class="limit__icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="10" width="22" height="13" rx="3"/><path d="M10 16.5h.01M14 16.5h.01M18 16.5h.01M22 16.5h.01"/></svg>
+          <h3>Passwords and phone numbers</h3>
+          <p>In password fields and phone number pads, iOS brings in its own keyboard. Carriage returns as soon as you move on.</p>
+        </li>
+        <li class="limit">
+          <svg class="limit__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5 6.5 9v7c0 5.6 4 9.8 9.5 11.5 5.5-1.7 9.5-5.9 9.5-11.5V9z"/><path d="m12 16 3 3 5.5-6"/></svg>
+          <h3>Apps that opt out</h3>
+          <p>An app can turn custom keyboards off, as many banking apps do. There, iOS uses its own.</p>
+        </li>
+        <li class="limit">
+          <svg class="limit__icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="4.5" width="8" height="14" rx="4"/><path d="M8 15a8 8 0 0 0 16 0M16 23v4.5"/></svg>
+          <h3>Dictation</h3>
+          <p>A keyboard can't use the microphone, so dictation stays on Apple's keyboard, one tap of the globe away.</p>
+        </li>
+        <li class="limit">
+          <svg class="limit__icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="3"/><path d="M14 24.5h4"/></svg>
+          <h3>iPad</h3>
+          <p>iPad has no Taptic Engine, so there you hear every key but don't feel it.</p>
+        </li>
+        <li class="limit">
+          <svg class="limit__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6v20M6 8.5l10-2.5 10 2.5v17L16 23 6 25.5z"/></svg>
+          <h3>The fold, in other apps</h3>
+          <p>On iPhone Duo, iOS tells a keyboard where the fold is only inside its own app. So the split board lives in Carriage's notebook, and other apps get the full board.</p>
+        </li>
       </ul>
     </div>
   </section>
@@ -227,7 +313,7 @@
       <h2 id="craft-title" class="display display--m">Made for people who love keyboards.</h2>
       <div class="split craft">
         <div class="split__copy craft__side">
-          <p class="lede">Slide a switch through its travel, watch it register, and read the stories behind the keys people built before us, from the first keycap kits to the switch jar on the shelf.</p>
+          <p class="lede">Slide a switch through its travel and watch the moment it registers. Then read how the boards on our desks came to be, from the first keycap kits to the switch jar on the shelf.</p>
           <img class="craft__art" src="media/art/shop-at-night.jpg" alt="A small keyboard shop on a rainy street at night, its window lit." width="1400" height="1400" loading="lazy" decoding="async">
         </div>
         <figure class="craft__film">
@@ -242,7 +328,7 @@
     <div class="wrap split">
       <div class="split__copy">
         <h2 id="privacy-title" class="display display--m">What you type stays on your phone.</h2>
-        <p class="statement" data-highlight>Carriage collects nothing: no account, no tracking, no analytics. Your notes and settings live on your device, and nowhere else.</p>
+        <p class="statement" data-highlight>Carriage collects nothing. No account, no tracking, no analytics. Your notes and settings live on your device, and nowhere else.</p>
         <a class="link" href="privacy.html">Read the privacy policy</a>
       </div>
       <div class="label-card">

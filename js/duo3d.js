@@ -28,7 +28,14 @@ function displayMaterial() {
     pictureA: { value: null }, pictureB: { value: null },
     landscape: { value: new THREE.Vector2() }, blend: { value: 0 }, screenGain: { value: 1 },
   };
-  const material = new THREE.MeshStandardMaterial({ color: 0, roughness: 0.18, toneMapped: false });
+  // A screen lies 0.02 mm above its glass. That is closer than a depth buffer can separate at
+  // half a metre, so the glass won in blocks that changed every frame (black, with the studio's
+  // reflections in it) wherever a screen was seen at an angle. The offset settles every pixel
+  // in the screen's favour; the camera's near plane, fitted in draw(), does the rest.
+  const material = new THREE.MeshStandardMaterial({
+    color: 0, roughness: 0.18, toneMapped: false,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
+  });
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = 'varying vec2 displayUV;\n' + shader.vertexShader.replace(
@@ -40,12 +47,10 @@ function displayMaterial() {
       varying vec2 displayUV;
     ` + shader.fragmentShader.replace('#include <emissivemap_fragment>', `
       vec2 bookUV = vec2(displayUV.y, 1.0 - displayUV.x);
+      // Both pictures are always sampled: no texture read sits inside a branch.
       vec3 lightA = texture2D(pictureA, mix(displayUV, bookUV, landscape.x)).rgb;
-      if (blend > 0.) {
-        vec3 lightB = texture2D(pictureB, mix(displayUV, bookUV, landscape.y)).rgb;
-        lightA = mix(lightA, lightB, blend);
-      }
-      totalEmissiveRadiance = lightA * screenGain;
+      vec3 lightB = texture2D(pictureB, mix(displayUV, bookUV, landscape.y)).rgb;
+      totalEmissiveRadiance = mix(lightA, lightB, blend) * screenGain;
     `).replace('#include <opaque_fragment>', `
       outgoingLight = totalEmissiveRadiance + 0.28 * (outgoingLight - totalEmissiveRadiance);
       #include <opaque_fragment>
@@ -180,8 +185,36 @@ export async function createDuo(canvas, options = {}) {
       progress = next;
       invalidate();
     }
-    const textureLoader = new THREE.TextureLoader();
-    const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    // Every picture is redrawn to power-of-two sides, so its mipmaps are exact halves on every GPU,
+    // and a phone gets pictures at most 1024 on a side: it never shows more than that, and the four
+    // together then take about 22 MB of graphics memory there instead of 60. A phone rounds a short
+    // side up (720 becomes 1024) so text on the screens stays sharp; a computer rounds to nearest.
+    const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    const phone = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) <= 820;
+    const longest = phone ? 1024 : 2048;
+    const powerOfTwo = n => 2 ** (phone ? Math.ceil(Math.log2(Math.max(1, n)) - 0.3) : Math.round(Math.log2(Math.max(1, n))));
+    async function loadPicture(url) {
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = url;
+      await image.decode();
+      const scale = Math.min(1, longest / Math.max(image.naturalWidth, image.naturalHeight));
+      const surface = document.createElement('canvas');
+      surface.width = Math.min(longest, powerOfTwo(image.naturalWidth * scale));
+      surface.height = Math.min(longest, powerOfTwo(image.naturalHeight * scale));
+      const context = surface.getContext('2d');
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = 'high';
+      context.drawImage(image, 0, 0, surface.width, surface.height);
+      const texture = new THREE.CanvasTexture(surface);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.flipY = false; // glTF UV origin is top left
+      texture.anisotropy = anisotropy;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+      texture.generateMipmaps = true;
+      return texture;
+    }
     let desired = {};
     // Load replacements as a transaction. Rapid swaps can supersede an in-flight decode.
     async function setScreens(urls) {
@@ -192,11 +225,7 @@ export async function createDuo(canvas, options = {}) {
       const staging = new Map();
       const loads = layouts.map(async name => {
         if (textures.get(name)?.url === next[name]) return;
-        const texture = await textureLoader.loadAsync(next[name]);
-        texture.colorSpace = THREE.SRGBColorSpace;
-        texture.flipY = false; // glTF UV origin is top left
-        texture.anisotropy = anisotropy;
-        texture.minFilter = THREE.LinearMipmapLinearFilter;
+        const texture = await loadPicture(next[name]);
         staging.set(name, { url: next[name], texture });
       });
       const results = await Promise.allSettled(loads);
@@ -330,6 +359,12 @@ export async function createDuo(canvas, options = {}) {
         arm = Math.max(arm, screenSpace.z + halfHeight / (tangent * 0.82));
       }
       arm *= view.distance;
+      // Depth precision is spent near the near plane: fit both planes around the device.
+      const near = Math.max(0.01, (arm - 0.22) * 0.6), far = arm + 0.6;
+      if (Math.abs(camera.near - near) > 1e-4 || camera.far !== far) {
+        camera.near = near; camera.far = far;
+        camera.updateProjectionMatrix();
+      }
       camera.position.copy(center).addScaledVector(ray, arm);
       camera.translateX(-2 * view.x * arm * tangent * camera.aspect);
       camera.translateY(-2 * view.y * arm * tangent);
