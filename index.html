@@ -1,158 +1,288 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f6ef">
-<meta name="description" content="Meet Carriage, a mechanical keyboard for iPhone. Hear its switches, see how it folds on iPhone Duo and try an example of offline touch correction. No account required.">
-<meta property="og:title" content="Carriage — Make it click."><meta property="og:description" content="A mechanical keyboard for iPhone. Try the switches and watch Carriage in hand."><meta property="og:image" content="media/press/sampler.webp">
-<title>Carriage — Mechanical keyboard for iPhone</title>
-<link rel="icon" href="media/icon.png"><link rel="preload" href="media/press/carriage-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="launch.css"><noscript><style>.sample-bank,.device-tabs,.finish-copy label,.finish-copy select,.pose-choices,.tap-choices,.bench-transport,.bench-chapter,.bench-films button,.device-choices{display:none}</style></noscript>
-<link rel="stylesheet" href="press-room.css"><link rel="stylesheet" href="assembly.css"><link rel="stylesheet" href="cinema.css"><script defer src="cinema.js"></script><script defer src="assembly.js"></script><script defer src="launch.js"></script><script defer src="vendor/press-motion.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carriage · The mechanical keyboard for iPhone</title>
+<meta name="description" content="Carriage brings the sound, travel and glow of a mechanical keyboard to iPhone, iPad and iPhone Duo. Hear every switch, feel every press and build the board by hand. $4.99, once.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carriage · The mechanical keyboard for iPhone">
+<meta property="og:description" content="Hear every switch, feel every press and build the board by hand. For iPhone, iPad and iPhone Duo.">
+<meta property="og:image" content="https://carriagekeyboard.com/media/card.jpg">
+<meta property="og:url" content="https://carriagekeyboard.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3eee4">
+<link rel="canonical" href="https://carriagekeyboard.com/">
+<link rel="preload" href="media/bricolage.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="vendor/lenis/lenis.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="wrap mast-inner">
-<a class="brand" href="#main" aria-label="Carriage home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Carriage</a>
-<nav aria-label="Primary navigation"><a href="#duo">iPhone Duo</a><a href="#typing">Typing</a><a href="#listen">Switch lab</a><a href="#cinema">Films</a></nav>
-<details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="#duo">iPhone Duo</a><a href="#typing">Typing</a><a href="#listen">Switch lab</a><a href="#cinema">Films</a></nav></details>
-<a class="price-link" href="#lifetime">Lifetime <span>$5</span></a></div></header>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+  <a class="nav__mark" href="./" aria-label="Carriage, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Carriage</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#build">Build</a>
+    <a href="#haptics">Haptics</a>
+    <a href="#finishes">Finishes</a>
+    <a href="#duo">iPhone Duo</a>
+    <a href="#engine">Engineering</a>
+    <a href="support.html">Support</a>
+  </nav>
+  <span class="nav__soon">Coming soon to the App Store</span>
+  </div>
+</header>
+
 <main id="main">
-<section class="press-room" aria-labelledby="headline">
-<div class="press-layout wrap">
-<div class="press-copy">
-<p class="press-category">Mechanical keyboard for iPhone &amp; iPhone Duo</p>
-<h1 id="headline">Make it<br> <em>click.</em></h1>
-<p class="press-intro">Find the switch you’d put under your thumbs. Play the three keys, then take your favorite sound into the apps where you write.</p>
-<div class="press-actions"><button type="button" id="hero-press" class="press-action js-control" aria-label="Press J to type and hear MX Red"><kbd aria-hidden="true">J</kbd> Try a keystroke</button>
-<a class="watch-link" href="#cinema"><span class="play-icon" aria-hidden="true">▶</span> Watch the app</a></div>
-<p class="press-privacy"><a href="#privacy">Works offline. No sign-up. No typing data collected.</a></p>
-<noscript><a class="audio-fallback" href="media/red.wav">Listen to MX Red</a></noscript>
-</div>
-<figure class="sampler-stage" aria-label="Playable three-switch sampler">
-<div class="record-groove" aria-hidden="true"><i></i></div>
-<div class="sampler-rig">
-<img id="sampler-poster" src="media/press/sampler.webp" srcset="media/press/sampler-680.webp 680w, media/press/sampler.webp 1260w" sizes="(max-width:700px) 98vw, 57vw" width="1260" height="930" fetchpriority="high" alt="A copper switch tester with amber H, raised ivory J and blue K keycaps. The red stem and spring are exposed beneath J.">
-<div class="sampler-parts" aria-hidden="true"></div>
-<div class="key-hits" aria-hidden="true"><span data-hit="h"><i class="key-echo"></i></span><span data-hit="j"><i class="key-echo"></i></span><span data-hit="k"><i class="key-echo"></i></span></div>
-</div>
-</figure>
-</div>
-<div class="sampler-console"><div class="console-inner wrap">
-<div class="sampler-voices" role="group" aria-label="Play a switch recording">
-<button type="button" data-voice="h" aria-label="Play H, tactile MX Brown"><kbd>H</kbd><span>MX Brown</span></button>
-<button type="button" data-voice="j" aria-label="Play J, linear MX Red"><kbd>J</kbd><span>MX Red</span></button>
-<button type="button" data-voice="k" aria-label="Play K, clicky MX Blue"><kbd>K</kbd><span>MX Blue</span></button>
-</div>
-<div class="sampler-readout"><span class="level-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sr">Sampler output</span><output id="typed" aria-live="polite">Press a key</output><span id="hero-audio-status" role="status"></span></div>
-<a class="anatomy-jump" href="#anatomy">Inside the switch <span aria-hidden="true">↓</span></a>
-</div></div>
-<noscript><style>.sampler-voices,.sampler-readout{display:none}</style></noscript>
-</section>
-<section class="anatomy" id="anatomy" aria-labelledby="assembly-title">
-<div class="wrap assembly-spread">
-<figure class="assembly-figure" aria-labelledby="assembly-title">
-<figcaption class="assembly-caption"><h2 id="assembly-title">Inside the <em>switch.</em></h2><span>MX Red · Linear</span></figcaption>
-<div class="assembly-window" id="switch-view">
-<img class="assembly-poster" src="media/study/rest.webp" width="720" height="720" loading="lazy" alt="Section through a linear switch with its keycap seated.">
-<div class="assembly-render" aria-hidden="true"></div>
-</div>
-</figure>
-<div class="assembly-story">
-<article id="mount" class="assembly-step" data-stage="rest">
-<div class="component-print mount-print"><img src="media/study/mount-detail.webp" width="420" height="320" loading="lazy" alt="Red switch stem with a cross-shaped mount."></div>
-<div class="component-copy"><h3><a class="part-choice" href="media/study/rest.webp">The <em>mount.</em></a></h3><p id="mount-copy">The red stem fits a cross-shaped socket that holds the keycap steady.</p></div></article>
-<article id="inside" class="assembly-step" data-stage="open">
-<div class="component-print contact-print"><img src="media/study/contact-detail.webp" width="420" height="320" loading="lazy" alt="Two copper contact leaves with a narrow gap between them."></div>
-<div class="component-copy"><h3><a class="part-choice" href="media/study/open.webp">Under the <em>cap.</em></a></h3><p id="inside-copy">Press the stem. Two metal leaves touch and the keyboard registers a letter.</p></div></article>
-<article id="seat" class="assembly-step" data-stage="seated">
-<div class="component-print spring-print"><img src="media/study/spring-detail.webp" width="420" height="320" loading="lazy" alt="Wound steel return spring."></div>
-<div class="component-copy"><h3><a class="part-choice" href="media/study/seated.webp">Back in <em>place.</em></a></h3><p id="seat-copy">Lift your finger. The spring expands and raises the keycap for the next press.</p></div></article>
-</div>
-</div></section>
-<section id="duo" class="fold-section" aria-labelledby="duo-title"><div class="wrap">
-<div class="fold-heading"><div><p class="category">iPhone Duo</p><h2 id="duo-title">Made for the <em>fold.</em></h2></div><p>Open Carriage like a book and each thumb gets its own keys. Set it on a table and the lower half becomes your keyboard.</p></div>
-<div class="fold-layout"><figure class="fold-device"><img id="pose-art" src="media/finishes/pose-book.jpg" width="940" height="760" loading="lazy" alt="Carriage in book pose, with a keyboard and spacebar on each side of the hinge."><figcaption id="pose-note">Book · Split keyboard</figcaption></figure>
-<div class="fold-controls"><div class="pose-choices" role="group" aria-label="Choose an iPhone Duo pose">
-<button type="button" data-pose="book" aria-pressed="true">Book</button><button type="button" data-pose="tabletop" aria-pressed="false">Tabletop</button><button type="button" data-pose="cover" aria-pressed="false">Closed</button><button type="button" data-pose="open" aria-pressed="false">Open</button><button type="button" data-pose="tent" aria-pressed="false">Tent</button></div>
-<div class="pose-description" aria-live="polite" aria-atomic="true"><h3 id="pose-title">One bank per thumb.</h3><p id="pose-copy">Letters sit on either side of the hinge. Each half has a spacebar, so either thumb can finish the word.</p></div>
-<a class="underlink" href="#cinema" data-cinema="poses">Play all five poses</a><a class="underlink" href="#cinema" data-cinema="duo">Watch the Duo app recording</a></div></div>
-<noscript><p class="static-links"><a href="media/finishes/pose-tabletop.jpg">Tabletop</a><a href="media/finishes/pose-cover.jpg">Closed</a><a href="media/finishes/pose-open-typing.jpg">Open</a><a href="media/finishes/pose-tent.jpg">Tent study</a></p></noscript>
-</div></section>
-<section class="wrap typing-section" id="typing" aria-labelledby="typing-title">
-<div class="typing-copy"><p class="category">Touch correction</p><h2 id="typing-title">A little room <em>to miss.</em></h2>
-<p>Land near two keys and Carriage weighs your tap against the English word you’re writing. Tap the middle of a key and you get that letter. Email addresses, URLs and numbers stay literal.</p>
-<details class="research"><summary>How we tested it</summary><p>We replayed 15,282 recorded letter taps from 45 people typing on iPhone 4. Carriage’s new decoder made 2,136 errors, down from 2,379 with our previous decoder. Each tap was given the intended preceding letters. This comparison measures letter errors on those recordings. Typing speed on current iPhones still needs a live study.</p><a class="underlink" href="https://www.keithv.com/pub/noisytyping/">Original touch study and dataset</a></details></div>
-<div class="tap-study"><p class="tap-caption">Try the S / D boundary</p><p class="tap-word" aria-hidden="true">keyboar<span id="tap-letter">d</span></p><div class="tap-keys" aria-hidden="true"><span>S</span><span>D</span><i id="tap-marker"></i></div>
-<div class="tap-choices" role="group" aria-label="Replay an observed test tap"><button type="button" data-tap="edge" aria-pressed="true">Near the edge</button><button type="button" data-tap="inside" aria-pressed="false">Further inside S</button></div>
-<p id="tap-result" aria-live="polite">Just inside S, close to D, Carriage finishes “keyboard”.</p><small>Two taps replayed from the installed keyboard.</small></div>
-</section>
-<section id="privacy" class="privacy"><div class="wrap privacy-inner"><h2>Private by <em>design.</em></h2><div><p>Carriage works offline without an account. Its English word list and touch model ship with the keyboard. Carriage processes the letters around your cursor on your device and collects no typing data.</p><details class="research"><summary>What does Full Access do?</summary><p>Typing and correction work with Full Access off. To play Carriage’s recorded sounds in other apps or copy a GIF or sticker to the local clipboard, turn on Full Access in iOS. Your notes and saved keyboard builds are stored on your device.</p></details></div></div></section>
-<section class="sound-section" id="listen" aria-labelledby="lab-title"><div class="wrap">
-<div class="section-intro"><div><p class="category">Switch lab</p><h2 id="lab-title">Find your <em>sound.</em></h2></div><p>Four voices from Carriage’s sixteen sound profiles. Play them side by side with the same volume on your device.</p></div>
-<div class="sample-bank" role="group" aria-label="Switch recordings">
-<button type="button" class="sample" data-switch="red" aria-pressed="true"><span class="sample-top"><i></i><b>Linear</b></span><strong>MX Red</strong><span class="sample-foot"><span class="sound-lines" aria-hidden="true"><svg viewBox="0 0 170 28" preserveAspectRatio="none" focusable="false"><path d="M1,11.6V16.4 M3,9.6V18.4 M5,10.3V17.7 M7,9.5V18.5 M9,10.1V17.9 M11,10.6V17.4 M13,10.6V17.4 M15,10.7V17.3 M17,11.6V16.4 M19,10.8V17.2 M21,1.0V27.0 M23,6.6V21.4 M25,6.2V21.8 M27,9.0V19.0 M29,7.9V20.1 M31,8.8V19.2 M33,10.6V17.4 M35,9.3V18.7 M37,9.6V18.4 M39,11.5V16.5 M41,11.8V16.2 M43,10.8V17.2 M45,10.5V17.5 M47,11.2V16.8 M49,10.9V17.1 M51,11.8V16.2 M53,12.3V15.7 M55,10.7V17.3 M57,10.9V17.1 M59,11.4V16.6 M61,11.1V16.9 M63,12.1V15.9 M65,12.1V15.9 M67,11.6V16.4 M69,12.3V15.7 M71,12.2V15.8 M73,11.8V16.2 M75,12.1V15.9 M77,12.1V15.9 M79,12.3V15.7 M81,11.9V16.1 M83,11.1V16.9 M85,11.8V16.2 M87,11.4V16.6 M89,11.5V16.5 M91,11.5V16.5 M93,11.2V16.8 M95,11.5V16.5 M97,11.9V16.1 M99,11.5V16.5 M101,12.2V15.8 M103,12.0V16.0 M105,12.3V15.7 M107,12.9V15.1 M109,12.4V15.6 M111,13.0V15.0 M113,12.9V15.1 M115,13.3V14.7 M117,13.3V14.7 M119,13.3V14.7 M121,13.3V14.7 M123,13.3V14.7 M125,13.3V14.7 M127,13.3V14.7 M129,13.3V14.7 M131,13.3V14.7 M133,13.3V14.7 M135,13.3V14.7 M137,13.3V14.7 M139,13.3V14.7 M141,13.3V14.7 M143,13.3V14.7 M145,13.3V14.7 M147,13.3V14.7 M149,13.3V14.7 M151,13.3V14.7 M153,13.3V14.7 M155,13.3V14.7 M157,13.3V14.7 M159,13.3V14.7 M161,13.3V14.7 M163,13.3V14.7 M165,13.3V14.7 M167,13.3V14.7 M169,13.3V14.7" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span><span class="sample-play" aria-hidden="true">▶</span></span></button>
-<button type="button" class="sample" data-switch="brown" aria-pressed="false"><span class="sample-top"><i></i><b>Tactile</b></span><strong>MX Brown</strong><span class="sample-foot"><span class="sound-lines" aria-hidden="true"><svg viewBox="0 0 170 28" preserveAspectRatio="none" focusable="false"><path d="M1,11.1V16.9 M3,7.0V21.0 M5,4.7V23.3 M7,4.5V23.5 M9,6.3V21.7 M11,8.1V19.9 M13,6.6V21.4 M15,7.2V20.8 M17,6.9V21.1 M19,6.7V21.3 M21,1.0V27.0 M23,1.7V26.3 M25,7.7V20.3 M27,7.1V20.9 M29,7.3V20.7 M31,8.0V20.0 M33,7.2V20.8 M35,7.1V20.9 M37,9.1V18.9 M39,9.9V18.1 M41,11.0V17.0 M43,10.1V17.9 M45,9.1V18.9 M47,8.6V19.4 M49,8.9V19.1 M51,10.7V17.3 M53,11.3V16.7 M55,11.6V16.4 M57,11.3V16.7 M59,11.4V16.6 M61,11.3V16.7 M63,11.2V16.8 M65,11.2V16.8 M67,10.9V17.1 M69,11.0V17.0 M71,10.9V17.1 M73,11.5V16.5 M75,11.3V16.7 M77,11.2V16.8 M79,11.8V16.2 M81,11.4V16.6 M83,11.2V16.8 M85,11.5V16.5 M87,11.6V16.4 M89,11.8V16.2 M91,12.0V16.0 M93,11.5V16.5 M95,11.3V16.7 M97,11.8V16.2 M99,10.8V17.2 M101,10.9V17.1 M103,11.8V16.2 M105,11.4V16.6 M107,11.6V16.4 M109,11.2V16.8 M111,12.1V15.9 M113,12.3V15.7 M115,12.3V15.7 M117,13.2V14.8 M119,13.3V14.7 M121,13.3V14.7 M123,13.3V14.7 M125,13.3V14.7 M127,13.3V14.7 M129,13.3V14.7 M131,13.3V14.7 M133,13.3V14.7 M135,13.3V14.7 M137,13.3V14.7 M139,13.3V14.7 M141,13.3V14.7 M143,13.3V14.7 M145,13.3V14.7 M147,13.3V14.7 M149,13.3V14.7 M151,13.3V14.7 M153,13.3V14.7 M155,13.3V14.7 M157,13.3V14.7 M159,13.3V14.7 M161,13.3V14.7 M163,13.3V14.7 M165,13.3V14.7 M167,13.3V14.7 M169,13.3V14.7" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span><span class="sample-play" aria-hidden="true">▶</span></span></button>
-<button type="button" class="sample" data-switch="blue" aria-pressed="false"><span class="sample-top"><i></i><b>Clicky</b></span><strong>MX Blue</strong><span class="sample-foot"><span class="sound-lines" aria-hidden="true"><svg viewBox="0 0 170 28" preserveAspectRatio="none" focusable="false"><path d="M1,10.1V17.9 M3,7.7V20.3 M5,1.1V26.9 M7,1.0V27.0 M9,3.1V24.9 M11,7.6V20.4 M13,9.9V18.1 M15,9.8V18.2 M17,8.5V19.5 M19,9.0V19.0 M21,10.7V17.3 M23,10.1V17.9 M25,11.4V16.6 M27,11.8V16.2 M29,11.0V17.0 M31,11.7V16.3 M33,11.8V16.2 M35,11.7V16.3 M37,11.1V16.9 M39,11.4V16.6 M41,11.2V16.8 M43,11.5V16.5 M45,11.4V16.6 M47,11.8V16.2 M49,11.7V16.3 M51,11.6V16.4 M53,11.4V16.6 M55,11.1V16.9 M57,11.4V16.6 M59,10.5V17.5 M61,11.4V16.6 M63,12.4V15.6 M65,12.1V15.9 M67,12.1V15.9 M69,11.8V16.2 M71,12.0V16.0 M73,11.3V16.7 M75,11.3V16.7 M77,11.9V16.1 M79,12.6V15.4 M81,12.1V15.9 M83,12.1V15.9 M85,12.1V15.9 M87,11.8V16.2 M89,12.1V15.9 M91,12.2V15.8 M93,12.2V15.8 M95,12.2V15.8 M97,12.0V16.0 M99,12.2V15.8 M101,12.1V15.9 M103,12.2V15.8 M105,11.9V16.1 M107,12.7V15.3 M109,12.9V15.1 M111,13.2V14.8 M113,13.0V15.0 M115,13.3V14.7 M117,13.3V14.7 M119,13.3V14.7 M121,13.3V14.7 M123,13.3V14.7 M125,13.3V14.7 M127,13.3V14.7 M129,13.3V14.7 M131,13.3V14.7 M133,13.3V14.7 M135,13.3V14.7 M137,13.3V14.7 M139,13.3V14.7 M141,13.3V14.7 M143,13.3V14.7 M145,13.3V14.7 M147,13.3V14.7 M149,13.3V14.7 M151,13.3V14.7 M153,13.3V14.7 M155,13.3V14.7 M157,13.3V14.7 M159,13.3V14.7 M161,13.3V14.7 M163,13.3V14.7 M165,13.3V14.7 M167,13.3V14.7 M169,13.3V14.7" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span><span class="sample-play" aria-hidden="true">▶</span></span></button>
-<button type="button" class="sample" data-switch="topre" aria-pressed="false"><span class="sample-top"><i></i><b>Capacitive</b></span><strong>HHKB Topre</strong><span class="sample-foot"><span class="sound-lines" aria-hidden="true"><svg viewBox="0 0 170 28" preserveAspectRatio="none" focusable="false"><path d="M1,11.5V16.5 M3,6.4V21.6 M5,6.2V21.8 M7,5.7V22.3 M9,6.9V21.1 M11,4.5V23.5 M13,4.9V23.1 M15,7.4V20.6 M17,8.4V19.6 M19,4.8V23.2 M21,3.9V24.1 M23,1.0V27.0 M25,3.5V24.5 M27,7.4V20.6 M29,5.6V22.4 M31,5.6V22.4 M33,6.0V22.0 M35,6.9V21.1 M37,5.5V22.5 M39,8.0V20.0 M41,4.7V23.3 M43,6.4V21.6 M45,9.9V18.1 M47,8.4V19.6 M49,7.5V20.5 M51,8.2V19.8 M53,10.3V17.7 M55,9.2V18.8 M57,9.0V19.0 M59,9.4V18.6 M61,9.4V18.6 M63,9.0V19.0 M65,10.6V17.4 M67,9.5V18.5 M69,11.0V17.0 M71,10.7V17.3 M73,10.0V18.0 M75,9.7V18.3 M77,8.9V19.1 M79,8.3V19.7 M81,9.3V18.7 M83,8.7V19.3 M85,10.3V17.7 M87,10.2V17.8 M89,11.7V16.3 M91,11.0V17.0 M93,10.4V17.6 M95,9.3V18.7 M97,9.8V18.2 M99,9.8V18.2 M101,11.2V16.8 M103,10.7V17.3 M105,9.8V18.2 M107,10.8V17.2 M109,11.1V16.9 M111,11.6V16.4 M113,12.2V15.8 M115,12.3V15.7 M117,13.1V14.9 M119,13.3V14.7 M121,13.3V14.7 M123,13.3V14.7 M125,13.3V14.7 M127,13.3V14.7 M129,13.3V14.7 M131,13.3V14.7 M133,13.3V14.7 M135,13.3V14.7 M137,13.3V14.7 M139,13.3V14.7 M141,13.3V14.7 M143,13.3V14.7 M145,13.3V14.7 M147,13.3V14.7 M149,13.3V14.7 M151,13.3V14.7 M153,13.3V14.7 M155,13.3V14.7 M157,13.3V14.7 M159,13.3V14.7 M161,13.3V14.7 M163,13.3V14.7 M165,13.3V14.7 M167,13.3V14.7 M169,13.3V14.7" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span><span class="sample-play" aria-hidden="true">▶</span></span></button>
-</div>
-<p id="sound-status" class="sr" role="status"></p>
-<noscript><p class="static-links"><a href="media/red.wav">MX Red audio</a><a href="media/brown.wav">MX Brown audio</a><a href="media/blue.wav">MX Blue audio</a><a href="media/topre.wav">HHKB Topre audio</a></p></noscript>
-</div></section>
-<section class="bench launch-bench" id="cinema" aria-labelledby="cinema-title" data-film="duo" data-mode="device">
-  <div class="bench-set">
-    <div class="bench-scene">
-      <div class="bench-copy">
-        <h2 id="cinema-title">On the<br><em>workbench.</em></h2>
-        <p><span id="bench-description">Explore the switch atlas, the illustrated library and a cutaway on the open Duo.</span></p>
-        <div class="device-choices" role="group" aria-label="Walkthrough device">
-          <button type="button" data-show="phone" aria-pressed="false">iPhone 17 Pro</button>
-          <button type="button" data-show="duo" aria-pressed="true">iPhone Duo</button>
-        </div>
-      </div>
-      <div class="bench-object">
-        <div class="bench-hardware">
-          <div class="bench-display">
-            <video id="player" playsinline muted preload="none" poster="media/launch/iphone-duo-screen.jpg" aria-label="iPhone Duo walkthrough"></video>
+  <!-- The story: one sticky 3D stage that the first four chapters scroll over. -->
+  <div class="story" data-story>
+    <div class="story__stage" aria-hidden="true">
+      <canvas class="story__canvas" data-board></canvas>
+      <img class="story__still" src="media/board-still.jpg" alt="" width="1600" height="1000" decoding="async">
+    </div>
+
+    <div class="story__steps">
+      <section class="step step--hero" id="top" aria-labelledby="hero-title" data-step="hero">
+        <div class="wrap step__copy">
+          <h1 id="hero-title" class="display" data-split>The mechanical keyboard for iPhone.</h1>
+          <p class="lede">Hear every switch, feel every press and build the board by hand. For iPhone, iPad and iPhone Duo. <strong>$4.99, once.</strong></p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#build">See it built</a>
+            <span class="soon"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6c-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.7-1 .9-1.9.9-2-.1 0-1.8-.7-1.8-3zM9.6 3.6c.5-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1.1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-1z"/></svg>Coming soon to the App Store</span>
           </div>
-          <img class="bench-rim" src="media/launch/rim-duo.png" width="948" height="684" alt="">
+          <p class="hint" data-type-hint><kbd>F</kbd><kbd>J</kbd> Type on your keyboard to press the keys</p>
+        </div>
+      </section>
+
+      <section class="step step--build" id="build" aria-labelledby="build-title" data-step="build">
+        <div class="wrap">
+          <h2 id="build-title" class="display display--m">Built by hand, one switch at a time.</h2>
+          <ol class="beats" data-beats>
+            <li class="beat" data-beat="0"><h3>The aluminum case</h3><p>Every board starts as an empty shell, set down on the bench.</p></li>
+            <li class="beat" data-beat="1"><h3>The plate</h3><p>It drops into the case with sixty-eight sockets, waiting for their switches.</p></li>
+            <li class="beat" data-beat="2"><h3>Sixty-eight switches</h3><p>Sweep a finger across the plate and each one clicks home, with a sound you hear and a tap you feel.</p></li>
+            <li class="beat" data-beat="3"><h3>Every keycap</h3><p>Sweep again to push a cap onto every stem, row by row.</p></li>
+            <li class="beat" data-beat="4"><h3>The cable</h3><p>Plug it in and the lamps wake from the port outward. Type the first line, and the board is yours.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="step step--finishes" id="finishes" aria-labelledby="finishes-title" data-step="finishes">
+        <div class="wrap step__copy">
+          <h2 id="finishes-title" class="display display--m">Nineteen finishes, one board.</h2>
+          <p class="lede">Choose the case, fit a keycap set and give Return a color of its own.</p>
+          <div class="swatches" role="group" aria-label="Finishes" data-swatches></div>
+          <p class="finish-name" aria-live="polite" data-finish-name>Original</p>
+        </div>
+      </section>
+
+      <section class="step step--lights" id="lights" aria-labelledby="lights-title" data-step="lights">
+        <div class="wrap step__copy">
+          <h2 id="lights-title" class="display display--m">Lights out.</h2>
+          <p class="lede">Eight finishes carry a lamp under every switch, and the legend is the light: steady, reactive, or rippling out from each key you press.</p>
+          <div class="modes" role="group" aria-label="Backlight" data-modes>
+            <button type="button" class="chip" data-mode="static" aria-pressed="false">Static</button>
+            <button type="button" class="chip" data-mode="reactive" aria-pressed="false">Reactive</button>
+            <button type="button" class="chip" data-mode="ripple" aria-pressed="true">Ripple</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="band band--switches" id="switches" aria-labelledby="switches-title">
+    <div class="wrap">
+      <h2 id="switches-title" class="display display--m">Three ways a key can feel.</h2>
+      <p class="lede">Pick the switch you hear. Carriage plays fifteen recorded switches and answers every key with a press and a release you can feel.</p>
+      <div class="switches">
+        <button type="button" class="switch" data-switch="linear" aria-label="Press the linear switch">
+          <span class="switch__frame"><img src="media/switch/linear-0.jpg" alt="A linear switch on its diorama, red stem at rest." width="960" height="702" loading="lazy" decoding="async"></span>
+          <span class="switch__name">Linear</span>
+          <span class="switch__line">A smooth, straight fall from top to bottom.</span>
+          <svg class="switch__curve" viewBox="0 0 200 60" aria-hidden="true"><path d="M4 52 C 60 46, 120 34, 196 10"/></svg>
+        </button>
+        <button type="button" class="switch" data-switch="tactile" aria-label="Press the tactile switch">
+          <span class="switch__frame"><img src="media/switch/tactile-0.jpg" alt="A tactile switch on its diorama, tan stem at rest." width="960" height="702" loading="lazy" decoding="async"></span>
+          <span class="switch__name">Tactile</span>
+          <span class="switch__line">A bump halfway down tells you the key has registered.</span>
+          <svg class="switch__curve" viewBox="0 0 200 60" aria-hidden="true"><path d="M4 52 C 40 44, 60 18, 80 22 S 120 46, 196 10"/></svg>
+        </button>
+        <button type="button" class="switch" data-switch="clicky" aria-label="Press the clicky switch">
+          <span class="switch__frame"><img src="media/switch/clicky-0.jpg" alt="A clicky switch on its diorama, blue stem at rest." width="960" height="702" loading="lazy" decoding="async"></span>
+          <span class="switch__name">Clicky</span>
+          <span class="switch__line">A crisp snap on every key, with a click to match.</span>
+          <svg class="switch__curve" viewBox="0 0 200 60" aria-hidden="true"><path d="M4 52 C 40 44, 64 14, 84 16 L 92 40 C 120 34, 160 22, 196 10"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--haptics" id="haptics" aria-labelledby="haptics-title">
+    <div class="wrap haptics">
+      <div class="haptics__copy">
+        <h2 id="haptics-title" class="display display--m">Feel every key.</h2>
+        <p class="lede">A real switch is two events: the thud as it bottoms out and the lighter tap as it springs back. Carriage plays both on every key, and each key has its own. Space thuds with a stabilizer's rattle, Return lands in two stages, and a tactile switch bumps before it bottoms out.</p>
+        <p class="haptics__fact"><strong>36</strong> haptic patterns, each tuned by hand.</p>
+      </div>
+      <div class="scope" data-scope>
+        <div class="scope__screen" aria-hidden="true">
+          <svg class="scope__plot" viewBox="0 0 640 260" preserveAspectRatio="none" data-plot></svg>
+          <span class="scope__label scope__label--press">Press</span>
+          <span class="scope__label scope__label--release">Release</span>
+          <span class="scope__name" data-scope-name>Linear key</span>
+        </div>
+        <div class="scope__keys" role="group" aria-label="Keys to feel">
+          <button type="button" class="key" data-haptic="linear" aria-pressed="true">A<small>Linear</small></button>
+          <button type="button" class="key" data-haptic="tactile" aria-pressed="false">A<small>Tactile</small></button>
+          <button type="button" class="key" data-haptic="click" aria-pressed="false">A<small>Clicky</small></button>
+          <button type="button" class="key key--wide" data-haptic="space" aria-pressed="false">Space</button>
+          <button type="button" class="key key--accent" data-haptic="return" aria-pressed="false">Return</button>
+          <button type="button" class="key" data-haptic="delete" aria-pressed="false">Delete</button>
         </div>
       </div>
     </div>
-    <div class="bench-transport">
-      <button type="button" class="play-key" id="bench-play" aria-label="Play iPhone Duo walkthrough"><span aria-hidden="true"></span></button>
-      <label for="bench-seek" class="sr">Film position</label>
-      <input id="bench-seek" type="range" min="0" max="59.21" value="0" step="0.1" aria-valuetext="0 seconds">
-      <output class="timecode" for="bench-seek"><span id="bench-time">0:00</span> / <span id="bench-length">0:59</span></output>
-      <button type="button" id="bench-sound" aria-label="Turn on film sound" aria-pressed="false">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted-symbol" d="m16 10 5 5m0-5-5 5"/><path class="sound-symbol" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
-      </button>
+  </section>
+
+  <section class="band band--anywhere" id="anywhere" aria-labelledby="anywhere-title">
+    <div class="wrap split">
+      <div class="split__copy">
+        <h2 id="anywhere-title" class="display display--m">Type with it in any app.</h2>
+        <p class="lede">Add Carriage once in Settings and it is there wherever you write: every app that accepts a custom keyboard. Taps, glide typing and English correction all run on your phone.</p>
+      </div>
+      <div class="devices">
+        <figure class="phone">
+          <video class="phone__screen" src="media/app/anywhere.mp4" poster="media/app/anywhere.jpg" muted loop playsinline preload="none" data-autoplay aria-label="The Carriage keyboard typing a reminder, key by key."></video>
+        </figure>
+        <figure class="duo-cover duo-cover--beside">
+          <img class="duo-cover__screen" src="media/app/duo-type.jpg" alt="Carriage on the iPhone Duo cover screen: a note typed on the Pulse board, its legends lit." width="1200" height="1746" loading="lazy" decoding="async">
+        </figure>
+        <button type="button" class="pause" data-pause aria-pressed="false">Pause</button>
+      </div>
     </div>
-  </div>
-  <div class="bench-index wrap">
-    <div class="bench-chapter"><label for="chapter">Chapter</label><select id="chapter" aria-label="Film chapter"><option>Overprint</option></select></div>
-    <div class="bench-films" role="group" aria-label="Additional films">
-      <button type="button" data-show="product" aria-pressed="false">Product film</button>
-      <button type="button" data-show="poses" aria-pressed="false">Duo pose study</button>
-      <a class="underlink" href="film-archive.html#cinema">Full-length tours</a>
-      <button type="button" id="bench-return" hidden>Return to walkthrough</button>
+  </section>
+
+  <section class="band band--glide" id="glide" aria-labelledby="glide-title">
+    <div class="wrap split">
+      <div class="split__copy">
+        <h2 id="glide-title" class="display display--m">Glide through words.</h2>
+        <p class="lede">Slide across the letters and lift. A drop of water follows your finger, and the word lands. Drag the spacebar to move the cursor.</p>
+      </div>
+      <div class="keys-close">
+        <video src="media/app/glide-keys.mp4" poster="media/app/glide-keys.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Glide typing the word water: a drop of water runs across the keys and the word appears in the suggestions."></video>
+        <button type="button" class="pause" data-pause aria-pressed="false">Pause</button>
+      </div>
     </div>
-    <a id="film-file" href="media/launch/iphone-duo.mp4" download>Download <span class="download-kind">tour</span><span aria-hidden="true"> ↓</span></a>
-  </div>
-  <p id="bench-status" role="status" class="sr"></p>
-  <noscript><p class="wrap">Watch the complete recordings of <a href="media/launch/iphone-17-pro.mp4">iPhone 17 Pro</a> and <a href="media/launch/iphone-duo.mp4">iPhone Duo</a>, the <a href="media/carriage-film.mp4">product film</a>, or the <a href="media/duo-poses.mp4">Duo pose study</a>.</p></noscript>
-</section>
-<section class="wrap finishes" id="layouts" aria-labelledby="finish-title">
-<div class="finish-copy"><p class="category">Workshop</p><h2 id="finish-title">Your keys,<br><em>your finish.</em></h2><p>Start with a case finish. In Carriage you can change the keycaps and Return key separately, then save the combination.</p>
-<label for="finish">Keyboard finish</label><select id="finish"><option value="original">Original</option><option value="carbon">Carbon</option><option value="midnight">Midnight</option><option value="coast">Coast</option><option value="arcade">Arcade</option><option value="matcha">Matcha</option><option value="kiln">Kiln</option><option value="pulse">Pulse</option><option value="foundry">Foundry</option><option value="overprint">Overprint</option></select>
-<a href="film-archive.html#layouts" class="underlink">See field and fold layouts</a></div>
-<figure class="finish-plate"><img id="finish-art" src="media/finishes/original.jpg" width="940" height="760" loading="lazy" alt="Original Carriage keyboard finish on iPhone."><figcaption id="finish-caption">Original · Chalk keys and mineral teal Return</figcaption></figure></section>
-<section class="club" aria-labelledby="club-title"><div class="club-photo"><img loading="lazy" src="media/club/bench.webp" width="1320" height="1320" alt="An illustrated keyboard club workbench lit by an evening lamp."></div>
-<div class="club-copy"><p class="category">A film from the keyboard club</p><h2 id="club-title">The Last <em>Key.</em></h2><p>After hours, two builders meet over a workbench. Watch the opening short from Carriage’s illustrated guide to keyboard culture.</p>
-<a class="club-play" id="open-club" href="media/club/the-last-key.mp4"><span class="play-icon" aria-hidden="true">▶</span> Play the short</a></div></section>
-<section id="lifetime" class="wrap offer"><div><p class="category">Lifetime access</p><h2>One keyboard.<br><em>Yours to keep.</em></h2></div><div class="offer-details"><strong class="amount"><small>$</small>5</strong><p>Planned US launch price, paid once. Includes the keyboard, switch library, workshop and notebook.</p><a class="underlink" href="#cinema">Watch Carriage in action</a></div></section>
+  </section>
+
+  <section class="band band--duo duo3" id="duo" aria-labelledby="duo-title" data-duo3>
+    <div class="duo3__sticky">
+    <canvas class="duo3__canvas" data-duo-canvas aria-hidden="true"></canvas>
+    <div class="wrap split duo3__grid">
+      <div class="split__copy">
+        <h2 id="duo-title" class="display display--m">Made for iPhone Duo.</h2>
+        <ol class="duo3__beats" data-duo-beats>
+          <li class="duo3__beat"><h3>The cover screen</h3><p>Closed, it keeps one board, sized for one hand.</p></li>
+          <li class="duo3__beat"><h3>The split keyboard</h3><p>Half open like a book, the keys split at the fold, so each thumb has a bank of its own.</p></li>
+          <li class="duo3__beat"><h3>The tabletop</h3><p>The note stands on the upper half while the keys lie flat below.</p></li>
+          <li class="duo3__beat"><h3>The open display</h3><p>Flat open, there is room to explore: the switch cutaway beside its recordings.</p></li>
+        </ol>
+      </div>
+      <div class="duo-stage duo3__still" data-duo>
+        <figure class="duo-render">
+          <img src="media/art/duo-tabletop-portrait.jpg" alt="iPhone Duo standing in tabletop: a note on the upper half, the Carriage keyboard on the half lying flat, a full keyboard behind it." width="1200" height="1600" loading="lazy" decoding="async">
+        </figure>
+        <figure class="duo-cover duo-cover--float">
+          <img class="duo-cover__screen" src="media/app/duo-build.jpg" alt="The build bench on the iPhone Duo cover screen, half the switches pressed in." width="1200" height="1746" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="band band--engine" id="engine" aria-labelledby="engine-title">
+    <div class="wrap">
+      <h2 id="engine-title" class="display display--m">Built like a 1990s console game.</h2>
+      <p class="lede">The first PlayStation had 2 MB of memory, so its games baked their light into the models and shared every texture. iOS gives a keyboard almost as little room, so Carriage does the same: everything that never changes is worked out once, on a Mac, and the phone only does what it must.</p>
+      <ul class="specs" data-specs>
+        <li class="spec"><span class="viz viz--mem" aria-hidden="true"><i></i></span><p class="spec__fig"><span data-count="77">77</span><small>MB</small></p><p class="spec__text">All the memory iOS gives a keyboard on an iPhone 13 mini. Carriage peaks at 46.</p></li>
+        <li class="spec"><span class="viz viz--bake" aria-hidden="true"><i></i></span><p class="spec__fig"><span data-count="0">0</span></p><p class="spec__text">Lights worked out while you type. Blender bakes the studio once, and the phone looks it up.</p></li>
+        <li class="spec"><span class="viz viz--atlas" aria-hidden="true"><i>Q</i><i>W</i><i>E</i><i>R</i><i>A</i><i>S</i><i>D</i><i>F</i></span><p class="spec__fig"><span data-count="1">1</span></p><p class="spec__text">Texture for every legend on the board, tinted key by key as it is drawn.</p></li>
+        <li class="spec"><span class="viz viz--frames" aria-hidden="true"><i></i><i></i></span><p class="spec__fig"><span data-count="2">2</span></p><p class="spec__text">Frames kept in memory, where the usual is three, with four-times anti-aliasing held in the graphics chip's own tiles.</p></li>
+        <li class="spec"><span class="viz viz--glow" aria-hidden="true"><i>A</i></span><p class="spec__fig"><span data-count="2.6">2.6</span><small>×</small></p><p class="spec__text">Brighter than white: on an OLED iPhone, a struck legend glows past paper white.</p></li>
+        <li class="spec"><svg class="viz viz--idle" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 22 H46 L52 8 L58 26 L63 22 H118"/></svg><p class="spec__fig"><span data-count="0">0</span></p><p class="spec__text">Frames drawn while your hands are still. The board wakes for a key and rests the moment it settles.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--craft" id="craft" aria-labelledby="craft-title">
+    <div class="wrap">
+      <h2 id="craft-title" class="display display--m">Made for people who love keyboards.</h2>
+      <div class="split craft">
+        <div class="split__copy craft__side">
+          <p class="lede">Slide a switch through its travel, watch it register, and read the stories behind the keys people built before us, from the first keycap kits to the switch jar on the shelf.</p>
+          <img class="craft__art" src="media/art/shop-at-night.jpg" alt="A small keyboard shop on a rainy street at night, its window lit." width="1400" height="1400" loading="lazy" decoding="async">
+        </div>
+        <figure class="craft__film">
+          <video src="media/art/first-build.mp4" poster="media/art/first-build.jpg" muted loop playsinline preload="none" data-autoplay aria-label="From the Carriage film: a switch comes apart, the board is built and its cable plugged in."></video>
+          <button type="button" class="pause" data-pause aria-pressed="false">Pause</button>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap split">
+      <div class="split__copy">
+        <h2 id="privacy-title" class="display display--m">What you type stays on your phone.</h2>
+        <p class="statement" data-highlight>Carriage collects nothing: no account, no tracking, no analytics. Your notes and settings live on your device, and nowhere else.</p>
+        <a class="link" href="privacy.html">Read the privacy policy</a>
+      </div>
+      <div class="label-card">
+        <p class="label-card__title">Privacy at a glance</p>
+        <ul class="label-card__rows">
+          <li><span>Account</span><b>None</b></li>
+          <li><span>Tracking</span><b>None</b></li>
+          <li><span>Analytics</span><b>None</b></li>
+          <li><span>What you type</span><b>Stays on your phone</b></li>
+          <li><span>Notes and settings</span><b>On your device</b></li>
+          <li><span>Typing and correction</span><b>Work offline</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  
 </main>
-<footer><div class="wrap"><a class="brand" href="#main"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Carriage</a><a href="#main">Back to top</a></div></footer>
-<dialog id="media-dialog" aria-labelledby="dialog-name"><div class="dialog-header"><h2 id="dialog-name">The Last Key</h2><button type="button" id="dialog-close" aria-label="Close viewer">Close</button></div><div id="dialog-body"></div></dialog>
-</body></html>
+
+<footer class="footer closing band band--close" id="close" aria-labelledby="close-title">
+    <div class="wrap close">
+      <p class="wordmark" data-wordmark aria-hidden="true">Carriage</p>
+      <h2 id="close-title" class="display display--m close__title">The mechanical keyboard for iPhone, iPad and iPhone Duo.</h2>
+      <img class="close__devices" src="media/art/devices.jpg" alt="Carriage on iPhone Duo, iPad and iPhone: the build bench, a note typed on lit keys, and the keyboard in Reminders." width="2000" height="1000" loading="lazy" decoding="async">
+      <p class="lede">$4.99, once. Coming soon to the App Store.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="mailto:madhurjain874@outlook.com?subject=Tell%20me%20when%20Carriage%20launches">Email me at launch</a>
+        <a class="btn btn--secondary" href="support.html">Read the support guide</a>
+      </div>
+    </div>
+    <div class="wrap foot__row">
+    <span>© 2026 Carriage</span>
+    <span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:madhurjain874@outlook.com">madhurjain874@outlook.com</a></span>
+  </div>
+</footer>
+
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="vendor/gsap/SplitText.min.js"></script>
+<script src="vendor/lenis/lenis.min.js"></script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

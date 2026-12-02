@@ -1,0 +1,2 @@
+GSAP (gsap, ScrollTrigger, SplitText, CustomEase, Flip) 3.15.1, from the npm package "gsap".
+Used under GreenSock's Standard "No Charge" License: https://gsap.com/standard-license
